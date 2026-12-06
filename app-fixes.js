@@ -72,4 +72,35 @@
       </span>
     </div>`;
   };
+
+  window.computeTable = function (matches) {
+    const teams = new Map();
+    const ensure = team => {
+      if (!teams.has(team.id)) teams.set(team.id, {
+        id: team.id, name: team.name, crest: team.crest,
+        p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0, form: [],
+      });
+      const row = teams.get(team.id);
+      if (team.crest) row.crest = team.crest;
+      return row;
+    };
+    matches.forEach(match => { ensure(match.home); ensure(match.away); });
+    matches.filter(match => match.state === 'post' &&
+      Number.isFinite(match.home.score) && Number.isFinite(match.away.score)).forEach(match => {
+      const home = ensure(match.home), away = ensure(match.away);
+      home.p++; away.p++;
+      home.gf += match.home.score; home.ga += match.away.score;
+      away.gf += match.away.score; away.ga += match.home.score;
+      if (match.home.score > match.away.score) {
+        home.w++; away.l++; home.pts += 3; home.form.push('W'); away.form.push('L');
+      } else if (match.home.score < match.away.score) {
+        away.w++; home.l++; away.pts += 3; away.form.push('W'); home.form.push('L');
+      } else {
+        home.d++; away.d++; home.pts++; away.pts++; home.form.push('D'); away.form.push('D');
+      }
+    });
+    return [...teams.values()]
+      .map(team => ({ ...team, gd: team.gf - team.ga, form: team.form.slice(-5) }))
+      .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name));
+  };
 })();

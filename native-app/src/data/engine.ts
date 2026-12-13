@@ -596,7 +596,7 @@ const EXTRA_LEAGUES: LeagueDef[] = [
 
 const ESPN_BASE = "https://site.api.espn.com/apis";
 const TSDB_BASE = "https://www.thesportsdb.com/api/v1/json/123";
-const SNAPSHOT_KEY = "football_v7";
+const SNAPSHOT_KEY = "football_v8";
 // Scoreboard window: one week back, one week ahead (FotMob-style calendar).
 const DAY_OFFSETS = [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
 
@@ -737,6 +737,25 @@ function smallImageUrl(url: string): string {
   return url;
 }
 
+
+// Current official crests where the free source still serves the old
+// badge (audited 2026-12-13 across all 26 leagues / 520 clubs in the
+// app; every other crest already matches the club's current badge).
+// Keyed by ESPN team id in the teamlogo URL so matches, standings,
+// team/player pages, career, transfers and search all agree.
+// Al Nassr: 2025 crest (crown removed, "NASSR / RIYADH 1955").
+// Al Ahli: 2025 shield crest. Al Khaleej: current teardrop sail badge.
+const CURRENT_CREST_BY_ESPN_ID: Record<string, string> = {
+  "817": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Nassr_FC_Logo.svg/250px-Nassr_FC_Logo.svg.png",
+  "8346": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/45/Al_Ahli_Saudi_FC_logo.svg/250px-Al_Ahli_Saudi_FC_logo.svg.png",
+  "21829": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/32/Al-Khaleej_FC_Logo.svg/250px-Al-Khaleej_FC_Logo.svg.png",
+};
+
+function currentCrestUrl(url: string): string {
+  const m = url.match(/teamlogos\/soccer\/(?:500|\d+)\/(\d+)\.png/);
+  return (m && CURRENT_CREST_BY_ESPN_ID[m[1]]) || url;
+}
+
 const imgInflight = new Map<string, Promise<string | null>>();
 
 async function ownImage(_ctx: Ctx, url: string): Promise<string | null> {
@@ -744,6 +763,7 @@ async function ownImage(_ctx: Ctx, url: string): Promise<string | null> {
   // The allow-list still applies, the source's own resized variant is
   // used, React Native's Image caches the bytes on the phone, and the
   // UI falls back to initials/a monogram if a picture ever fails.
+  url = currentCrestUrl(url);
   let host: string;
   try {
     host = new URL(url).hostname;
@@ -10251,7 +10271,7 @@ function cleanWorldCandidates(
 }
 
 async function loadGoldenBoot(ctx: Ctx): Promise<GoldenBoot> {
-  const cacheKey = "golden_boot_v4";
+  const cacheKey = "golden_boot_v5";
   const cachedRow = await readSnapshotRow(ctx, cacheKey);
   let stale: GoldenBoot | null = null;
   if (cachedRow) {
@@ -10514,7 +10534,7 @@ async function goldenBootCachedPlayer(
   playerName: string,
   teamName: string,
 ): Promise<GoldenRow | null> {
-  const row = await readSnapshotRow(ctx, "golden_boot_v4");
+  const row = await readSnapshotRow(ctx, "golden_boot_v5");
   if (!row) return null;
   let golden: GoldenBoot;
   try {
@@ -10570,7 +10590,7 @@ async function espnLeagueBadge(slug: string): Promise<string | null> {
 async function loadMoreLeagues(
   ctx: Ctx,
 ): Promise<z.infer<typeof moreLeaguesResponse>> {
-  const key = "more_leagues_v1";
+  const key = "more_leagues_v2";
   const row = await readSnapshotRow(ctx, key);
   let stale: z.infer<typeof moreLeaguesResponse> | null = null;
   if (row) {
@@ -10883,7 +10903,7 @@ async function searchLeagueRows(
 }
 
 async function loadSearchIndex(ctx: Ctx): Promise<SearchIndex> {
-  const key = "search_index_v2";
+  const key = "search_index_v3";
   const row = await readSnapshotRow(ctx, key);
   let stale: SearchIndex | null = null;
   if (row) {
@@ -11340,7 +11360,7 @@ export const Actions = {
     request: z.object({}),
     response: transfersResponse,
     handler: async (ctx): Promise<z.infer<typeof transfersResponse>> => {
-      const key = "transfers_v1";
+      const key = "transfers_v2";
       const cached = await readSnapshotRow(ctx, key);
       if (cached && Date.now() - cached.fetchedAt.getTime() < 2 * 3600 * 1000) {
         try { return transfersResponse.parse(JSON.parse(cached.payload)); } catch { /* refetch */ }
@@ -11586,10 +11606,10 @@ export const Actions = {
       // statistics. Each state rebuilds its own detail.
       const cacheKey =
         (league.id === "botola"
-          ? `detail11_botola_${match.id}`
+          ? `detail12_botola_${match.id}`
           : league.id === "uefa.champions"
-            ? `detail14_ucl_${match.id}`
-            : `detail12_${match.id}`) + `_${match.state}`;
+            ? `detail15_ucl_${match.id}`
+            : `detail13_${match.id}`) + `_${match.state}`;
       // Official XIs land about an hour before kick-off, so a match
       // inside that window is rechecked every minute and the predicted
       // XI is replaced as soon as the source publishes the real one.
@@ -11790,7 +11810,7 @@ export const Actions = {
         unavailable: [],
       };
       if (!league) return notFound;
-      const cacheKey = `${league.tsdb ? "team_v10" : BIG_FIVE_365[args.leagueId] ? "team_v11" : OTHER_365[args.leagueId] ? "team_v13" : "team_v9"}_${args.leagueId}_${args.teamId || args.teamName}`;
+      const cacheKey = `${league.tsdb ? "team_v11" : BIG_FIVE_365[args.leagueId] ? "team_v12" : OTHER_365[args.leagueId] ? "team_v14" : "team_v10"}_${args.leagueId}_${args.teamId || args.teamName}`;
       const cached = await readSnapshotRow(ctx, cacheKey);
       if (cached && Date.now() - cached.fetchedAt.getTime() < 3600 * 1000) {
         try {
@@ -11877,7 +11897,7 @@ export const Actions = {
       if (!args.playerId && !args.playerName) return notFound;
       // v12: the career's national teams carry the current owned flag, so no page
       // cached without Morocco's picture can come back.
-      const cacheKey = `player_v12_${args.playerId || args.playerName}|${args.teamName}`;
+      const cacheKey = `player_v13_${args.playerId || args.playerName}|${args.teamName}`;
       const cached = await readSnapshotRow(ctx, cacheKey);
       if (cached && Date.now() - cached.fetchedAt.getTime() < 24 * 3600 * 1000) {
         try {

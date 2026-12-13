@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { Search } from "lucide-react-native";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react-native";
 import { leagueName, useApp } from "../../core/app-context";
 import { Card, Crest, Empty, Headshot } from "../../components/ui";
 
@@ -45,7 +45,7 @@ export function SearchScreen() {
               style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 11 }}>
               <Crest logo={l.logo} name={l.nameEn} size={38} />
               <Text style={{ flex: 1, color: colors.text, fontWeight: "800" }}>{leagueName(data, l.id, lang)}</Text>
-              <Text style={{ color: colors.dim, fontSize: 12 }}>{t("دوري")}</Text>
+              {lang === "ar" ? <ChevronLeft size={18} color={colors.dim} /> : <ChevronRight size={18} color={colors.dim} />}
             </Pressable>
           ))}
           {results.teams.map((r) => (
@@ -53,7 +53,7 @@ export function SearchScreen() {
               accessibilityRole="button" accessibilityLabel={r.team} style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 11 }}>
               <Crest logo={r.logo} name={r.team} size={38} />
               <Text style={{ flex: 1, color: colors.text, fontWeight: "800" }}>{r.team}</Text>
-              <Text style={{ color: colors.dim, fontSize: 12 }}>{leagueName(data, r.leagueId, lang)}</Text>
+              {lang === "ar" ? <ChevronLeft size={18} color={colors.dim} /> : <ChevronRight size={18} color={colors.dim} />}
             </Pressable>
           ))}
           {results.players.map((p) => (
@@ -61,7 +61,7 @@ export function SearchScreen() {
               accessibilityRole="button" accessibilityLabel={p.name} style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 11 }}>
               <Headshot photo={p.photo} name={p.name} size={42} />
               <Text style={{ flex: 1, color: colors.text, fontWeight: "800" }}>{p.name}</Text>
-              <Text style={{ color: colors.dim, fontSize: 12 }}>{p.team}</Text>
+              {lang === "ar" ? <ChevronLeft size={18} color={colors.dim} /> : <ChevronRight size={18} color={colors.dim} />}
             </Pressable>
           ))}
         </Card>

@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "كرة القدم",
+    "slug": "football-native-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "footballapp",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.chouaib.football"
+    },
+    "android": {
+      "package": "ma.chouaib.football",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0a2e26",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "INTERNET"
+      ]
+    }
+  }
+}

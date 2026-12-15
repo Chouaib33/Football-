@@ -1,7 +1,7 @@
 {
-  "versionCode": 64,
-  "versionName": "1.0.63",
-  "sha256": "d12d24eafac799be4b1dc3be4e194a2c5f5f65d84fedfab350246efa776b33ea",
+  "versionCode": 66,
+  "versionName": "1.0.65",
+  "sha256": "5f454165c7ad1bfca15a7e0adb2dfba84ed90219472d16a0c0b6290613a73d74",
   "chunks": [
     "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.00",
     "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.01",
@@ -18,6 +18,30 @@
     "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.12",
     "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.13",
     "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.14",
-    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.15"
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.15",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.16",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.17",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.18",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.19",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.20",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.21",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.22",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.23",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.24",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.25",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.26",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.27",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.28",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.29",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.30",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.31",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.32",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.33",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.34",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.35",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.36",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.37",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.38",
+    "https://raw.githubusercontent.com/Chouaib33/Football-/main/goalzone.apk.b64.39"
   ]
 }
